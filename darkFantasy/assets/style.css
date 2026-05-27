@@ -1,0 +1,170 @@
+@charset "UTF-8";
+
+/* ==========================================================================
+            VARIÁVEIS DE DESIGN (DESIGN SYSTEM)
+           ========================================================================== */
+        :root {
+            --bg-principal: #0b0c10;
+            --bg-card: rgba(20, 21, 26, 0.85);
+            --cor-borda: #3a3f47;
+            --ouro-velho: #c5a880;
+            --ouro-brilhante: #e5c59e;
+            --texto-claro: #d1d5db;
+            --texto-escuro: #9ca3af;
+            --vermelho-sangue: #660000;
+            --sombra-neon: rgba(197, 168, 128, 0.1);
+            
+            --fonte-titulo: 'Cinzel Decorative', serif;
+            --fonte-subtitulo: 'MedievalSharp', cursive;
+            --fonte-corpo: 'Rosarivo', serif;
+        }
+
+        /* ==========================================================================
+            RESET E ESTILOS GERAIS
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-principal);
+            /* Gradiente sutil para simular uma névoa/escuridão ao fundo */
+            background-image: 
+                radial-gradient(circle at 50% 30%, rgba(30, 20, 20, 0.4), transparent),
+                linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.95));
+            color: var(--texto-claro);
+            font-family: var(--fonte-corpo);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* ==========================================================================
+        CONTAINER PRINCIPAL (O PERGAMINHO / INTERFACE)
+           ========================================================================== */
+        .interface-rpg {
+            background: var(--bg-card);
+            max-width: 700px;
+            width: 100%;
+            padding: 40px;
+            border: 2px solid var(--cor-borda);
+            border-image: linear-gradient(to bottom, var(--ouro-velho), var(--cor-borda), var(--vermelho-sangue)) 1;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), 0 0 30px var(--sombra-neon);
+            position: relative;
+            backdrop-filter: blur(8px);
+            text-align: center;
+        }
+
+        /* Detalhes nos cantos para parecer uma moldura antiga */
+        .interface-rpg::before, .interface-rpg::after {
+            content: '✦';
+            position: absolute;
+            color: var(--ouro-velho);
+            font-size: 1.2rem;
+        }
+        .interface-rpg::before { top: 10px; left: 15px; }
+        .interface-rpg::after { bottom: 10px; right: 15px; }
+
+        /* ==========================================================================
+        TIPOGRAFIA E TEXTOS
+           ========================================================================== */
+        .titulo {
+            font-family: var(--fonte-titulo);
+            color: var(--ouro-velho);
+            font-size: 2.2rem;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            text-shadow: 0px 4px 10px rgba(0,0,0,0.7);
+        }
+
+        .subtitulo {
+            font-family: var(--fonte-subtitulo);
+            color: var(--texto-escuro);
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(197, 168, 128, 0.2);
+            padding-bottom: 15px;
+        }
+
+        .narrativa {
+            font-size: 1.15rem;
+            margin-bottom: 25px;
+            color: var(--texto-claro);
+            text-align: justify;
+            text-justify: inter-word;
+        }
+
+        /* Destaca a primeira letra do texto (Drop Cap) estilo manuscrito */
+        .narrativa::first-letter {
+            font-family: var(--fonte-titulo);
+            font-size: 3rem;
+            float: left;
+            margin-right: 8px;
+            line-height: 1;
+            color: var(--ouro-velho);
+            text-shadow: 2px 2px var(--vermelho-sangue);
+        }
+
+        .alerta-perigo {
+            font-family: var(--fonte-subtitulo);
+            background: rgba(102, 0, 0, 0.2);
+            border-left: 4px solid var(--vermelho-sangue);
+            padding: 15px;
+            margin: 30px 0;
+            font-size: 0.95rem;
+            color: #ffcccc;
+            text-align: left;
+        }
+
+        /* ==========================================================================
+        BOTÕES E INTERAÇÃO
+           ========================================================================== */
+        .container-botoes {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn-medieval {
+            background: linear-gradient(135deg, #16191f, #0f1115);
+            border: 1px solid var(--ouro-velho);
+            color: var(--ouro-velho);
+            font-family: var(--fonte-subtitulo);
+            font-size: 1rem;
+            padding: 14px 28px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-medieval:hover {
+            color: var(--bg-principal);
+            background: var(--ouro-velho);
+            box-shadow: 0 0 15px rgba(197, 168, 128, 0.4);
+            font-weight: bold;
+        }
+
+        /* Efeito de brilho ao passar o mouse */
+        .btn-medieval::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -50%;
+            width: 30%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.1), transparent);
+            transform: skewX(-30deg);
+            transition: 0.5s;
+        }
+        .btn-medieval:hover::after {
+            left: 150%;
+        }
